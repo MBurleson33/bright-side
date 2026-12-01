@@ -23,7 +23,7 @@ Brand colors are CSS variables at the top of `index.html`:
 
 | Variable | Value | Use |
 | --- | --- | --- |
-| `--green` | `#008E66` | Headline, buttons, step numbers |
-| `--green-dark` | `#00563E` | Services line, hover |
+| `--green` | `#00873C` | Headline, buttons, step numbers |
+| `--green-dark` | `#005A28` | Services line, hover |
 | `--orange` | `#FC9C58` | "A brighter day." and step 3 |
 | `--peach` | `#FFF4EA` | Steps section background |
