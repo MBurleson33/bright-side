@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bright Side Home &amp; Business Cleaning | OKC Metro</title>
+  <meta name="description" content="Friendly, local home and business cleaning across the Oklahoma City metro. Free quotes and openings available now. Call or text Brittany at (817) 724-7257.">
+  <meta name="theme-color" content="#008E66">
+  <meta property="og:title" content="Bright Side Home &amp; Business Cleaning">
+  <meta property="og:description" content="A cleaner space. A brighter day. Free quotes across the OKC Metro.">
+  <meta property="og:image" content="logo.png">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --green: #008E66;
+      --green-dark: #00563E;
+      --orange: #FC9C58;
+      --orange-ink: #3A1A05;
+      --peach: #FFF4EA;
+      --text: #2B443C;
+      --muted: #46605A;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Nunito, system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background: #fff;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--green); }
+    a:hover { color: var(--green-dark); }
+
+    .hero {
+      padding: 48px 24px 64px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 22px;
+    }
+    .hero__logo { width: 340px; max-width: 80%; height: auto; }
+    .hero h1 {
+      margin: 12px 0 0;
+      font-weight: 900;
+      font-size: clamp(40px, 5.6vw, 68px);
+      line-height: 1.05;
+      letter-spacing: -0.015em;
+      color: var(--green);
+    }
+    .hero h1 span { color: var(--orange); }
+    .hero p {
+      margin: 0;
+      max-width: 560px;
+      font-size: 20px;
+      line-height: 1.6;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 6px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 15px 30px;
+      border: 2px solid var(--green);
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 19px;
+      text-decoration: none;
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0, 86, 62, .18); }
+    .btn--solid { background: var(--green); color: #fff; }
+    .btn--solid:hover { color: #fff; }
+    .btn--outline { background: #fff; color: var(--green); }
+
+    .photo {
+      padding: 0 24px;
+      background: linear-gradient(#fff 50%, var(--peach) 50%);
+    }
+    .photo img {
+      display: block;
+      width: 100%;
+      max-width: 1100px;
+      height: auto;
+      margin: 0 auto;
+      aspect-ratio: 16 / 7;
+      object-fit: cover;
+      object-position: center 60%;
+      border-radius: 32px;
+      box-shadow: 0 20px 50px rgba(0, 86, 62, .14);
+    }
+    @media (max-width: 600px) {
+      .photo img { aspect-ratio: 4 / 3; border-radius: 22px; }
+    }
+
+    .details { background: var(--peach); padding: 56px 24px 64px; }
+    .details__inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
+    .steps {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .step {
+      background: #fff;
+      border-radius: 24px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      text-align: center;
+    }
+    .step__num {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--green);
+      color: #fff;
+      font-weight: 900;
+      font-size: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .step:last-child .step__num { background: var(--orange); color: var(--orange-ink); }
+    .step h3 { margin: 8px 0 0; font-weight: 900; font-size: 21px; color: var(--green); }
+    .step p { margin: 0; font-size: 16px; font-weight: 600; color: var(--muted); }
+    .services {
+      margin: 0;
+      text-align: center;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--green-dark);
+    }
+
+    footer {
+      padding: 24px;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    footer a { font-weight: 800; }
+  </style>
+</head>
+<body>
+
+  <main>
+    <section class="hero">
+      <img class="hero__logo" src="logo.png" width="800" height="533" alt="Bright Side Home &amp; Business Cleaning logo">
+      <h1>A cleaner space. <span>A brighter day.</span></h1>
+      <p>Friendly, local cleaning for homes and businesses across the OKC Metro. Free quotes and openings available now.</p>
+      <div class="actions">
+        <a class="btn btn--solid" href="tel:+18177247257">Call (817) 724-7257</a>
+        <a class="btn btn--outline" href="sms:+18177247257">Text Brittany</a>
+      </div>
+    </section>
+
+    <div class="photo">
+      <img src="living-room.jpg" width="1672" height="941" alt="A bright, sunlit, freshly cleaned living room" loading="lazy">
+    </div>
+
+    <section class="details" aria-label="How it works">
+      <div class="details__inner">
+        <ol class="steps">
+          <li class="step">
+            <span class="step__num">1</span>
+            <h3>Say hello</h3>
+            <p>Call or text Brittany</p>
+          </li>
+          <li class="step">
+            <span class="step__num">2</span>
+            <h3>Get your free quote</h3>
+            <p>A clear price and a time that fits</p>
+          </li>
+          <li class="step">
+            <span class="step__num">3</span>
+            <h3>Come home to sparkle</h3>
+            <p>Enjoy the bright side</p>
+          </li>
+        </ol>
+        <p class="services">Home cleaning · Business cleaning · Deep cleans · Move-in / move-out</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © <span id="year">2026</span> Bright Side Home &amp; Business Cleaning · OKC Metro ·
+    <a href="tel:+18177247257">(817) 724-7257</a>
+  </footer>
+
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
