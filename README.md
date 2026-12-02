@@ -7,9 +7,10 @@ Single-page informational site for Bright Side, an OKC Metro home and business c
 ## Files
 
 - `index.html` — the whole page (HTML + inline CSS, no build step)
-- `logo.png` — Bright Side logo (800px wide)
-- `favicon.png` — browser tab / home-screen icon
+- `logo.png` — full-color stacked logo (800px, transparent)
+- `favicon.ico`, `favicon.png`, `apple-touch-icon.png` — tab and home-screen icons
 - `living-room.jpg` — photo band image
+- `brand/` — other logo versions for later use: `logo-horizontal.png`, `logo-black.png`, `logo-white.png`, `favicon-512.png`
 
 ## Deploy
 
@@ -23,7 +24,9 @@ Brand colors are CSS variables at the top of `index.html`:
 
 | Variable | Value | Use |
 | --- | --- | --- |
-| `--green` | `#00873C` | Headline, buttons, step numbers |
-| `--green-dark` | `#005A28` | Services line, hover |
+| `--teal` | `#048681` | Headline, buttons, step numbers (logo teal) |
+| `--teal-dark` | `#035F5B` | Services line, hover |
 | `--orange` | `#FC9C58` | "A brighter day." and step 3 |
 | `--peach` | `#FFF4EA` | Steps section background |
+
+Logo colors: teal `#048681`, salmon `#F19878`.
