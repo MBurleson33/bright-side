@@ -11,6 +11,7 @@ Single-page informational site for Bright Side, an OKC Metro home and business c
 - `favicon.ico`, `favicon.png`, `apple-touch-icon.png` — tab and home-screen icons
 - `living-room.jpg` — photo band image
 - `brittany.png` — Brittany's profile photo
+- `og-image.jpg` — social share / link preview image (1200×630)
 - `sparkle.svg` — standalone copy of the two-star sparkle accent (inlined in the page)
 - `brand/` — other logo versions for later use: `logo-horizontal.png`, `logo-black.png`, `logo-white.png`, `favicon-512.png`
 
@@ -18,7 +19,7 @@ Single-page informational site for Bright Side, an OKC Metro home and business c
 
 Static site — import the repo in Vercel (framework preset: **Other**, no build command) or enable GitHub Pages on `main`.
 
-After the domain is live, update the `og:image` meta tag in `index.html` to the full URL (e.g. `https://yourdomain.com/logo.png`) so link previews show the logo.
+Link previews use `og-image.jpg` (1200×630, logo on white). The `og:url`, `og:image` and `twitter:image` tags point at the GitHub Pages URL — update all three when the custom domain goes live.
 
 ## Editing
 
