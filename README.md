@@ -11,6 +11,7 @@ Single-page informational site for Bright Side, an OKC Metro home and business c
 - `favicon.ico`, `favicon.png`, `apple-touch-icon.png` — tab and home-screen icons
 - `living-room.jpg` — photo band image
 - `brittany.png` — Brittany's profile photo
+- `sparkle.svg` — standalone copy of the two-star sparkle accent (inlined in the page)
 - `brand/` — other logo versions for later use: `logo-horizontal.png`, `logo-black.png`, `logo-white.png`, `favicon-512.png`
 
 ## Deploy
