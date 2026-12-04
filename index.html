@@ -114,6 +114,19 @@
       flex-direction: column;
       gap: 40px;
     }
+    .hello {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+    }
+    .hello img { width: 112px; height: 112px; flex: none; }
+    .hello__text { max-width: 420px; }
+    .hello__text h2 { margin: 0 0 4px; font-weight: 800; font-size: 24px; color: var(--teal); }
+    .hello__text p { margin: 0; font-size: 17px; line-height: 1.5; font-weight: 500; color: var(--muted); }
+    @media (max-width: 600px) { .hello { text-align: center; } }
+
     .steps {
       list-style: none;
       margin: 0;
@@ -184,6 +197,13 @@
 
     <section class="details" aria-label="How it works">
       <div class="details__inner">
+        <div class="hello">
+          <img src="brittany.png" width="225" height="225" alt="Brittany, owner of Bright Side" loading="lazy">
+          <div class="hello__text">
+            <h2>Hi, I'm Brittany!</h2>
+            <p>Call or text me anytime for your free quote. I'd love to help.</p>
+          </div>
+        </div>
         <ol class="steps">
           <li class="step">
             <span class="step__num">1</span>
