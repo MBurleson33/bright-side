@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <script>document.documentElement.classList.add('js');</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Bright Side Home &amp; Business Cleaning | OKC Metro</title>
   <meta name="description" content="Friendly, local home and business cleaning across the Oklahoma City metro. Free quotes and openings available now. Call or text Brittany at (817) 724-7257.">
@@ -90,23 +91,22 @@
       padding: 0 24px;
       background: linear-gradient(#fff 50%, var(--peach) 50%);
     }
-    .photo img {
-      display: block;
-      width: 100%;
-      max-width: 1100px;
-      height: auto;
-      margin: 0 auto;
+    .photo__clip {
+      overflow: hidden;
       aspect-ratio: 16 / 7;
-      object-fit: cover;
-      object-position: center 60%;
       border-radius: 32px;
       box-shadow: 0 20px 50px rgba(3, 95, 91, .14);
     }
-    @media (max-width: 600px) {
-      .photo img { aspect-ratio: 4 / 3; border-radius: 22px; }
+    .photo__clip img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 60%;
     }
-
-    .sparkle { fill: var(--teal); }
+    @media (max-width: 600px) {
+      .photo__clip { aspect-ratio: 4 / 3; border-radius: 22px; }
+    }
     .photo__frame { position: relative; max-width: 1100px; margin: 0 auto; }
     .sparkle--corner { position: absolute; right: -18px; top: -44px; width: 88px; height: 88px; }
     @media (max-width: 600px) { .sparkle--corner { width: 56px; height: 56px; top: -30px; right: -6px; } }
@@ -181,6 +181,34 @@
       color: var(--muted);
     }
     footer a { font-weight: 700; }
+
+    /* ---------- Motion (all off for prefers-reduced-motion) ---------- */
+    .btn, .step { transition: transform .2s ease, box-shadow .2s ease; }
+    .step:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(3, 95, 91, .12); }
+
+    @keyframes twinkle {
+      0%, 100% { transform: scale(1) rotate(0); }
+      50%      { transform: scale(.86) rotate(14deg); }
+    }
+    .sparkle--corner { animation: twinkle 4.5s ease-in-out infinite; transform-origin: 50% 50%; }
+
+    /* Scroll reveal: only hides things once JS has confirmed it can show them again */
+    .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
+    .js .reveal.is-in { opacity: 1; transform: none; }
+
+    /* Gentle photo drift where scroll-driven animations are supported */
+    @keyframes drift {
+      from { transform: translateY(-5%) scale(1.12); }
+      to   { transform: translateY(5%) scale(1.12); }
+    }
+    @supports (animation-timeline: view()) {
+      .photo__clip img { animation: drift linear both; animation-timeline: view(); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .js .reveal { opacity: 1; transform: none; }
+    }
   </style>
 </head>
 <body>
@@ -198,14 +226,16 @@
 
     <div class="photo">
       <div class="photo__frame">
-        <img src="living-room.jpg" width="1672" height="941" alt="A bright, sunlit, freshly cleaned living room" loading="lazy">
+        <div class="photo__clip">
+          <img src="living-room.jpg" width="1672" height="941" alt="A bright, sunlit, freshly cleaned living room" loading="lazy">
+        </div>
         <svg class="sparkle sparkle--corner" aria-hidden="true" viewBox="0 0 64 64"><path d="M22 2C24.4 16.0 28.0 19.6 42 22C28.0 24.4 24.4 28.0 22 42C19.6 28.0 16.0 24.4 2 22C16.0 19.6 19.6 16.0 22 2ZM47 34C48.4 42.4 50.6 44.6 59 46C50.6 47.4 48.4 49.6 47 58C45.6 49.6 43.4 47.4 35 46C43.4 44.6 45.6 42.4 47 34Z"/></svg>
       </div>
     </div>
 
     <section class="details" aria-label="How it works">
       <div class="details__inner">
-        <div class="hello">
+        <div class="hello reveal">
           <img src="brittany.png" width="225" height="225" alt="Brittany, owner of Bright Side" loading="lazy">
           <div class="hello__text">
             <h2>Hi, I'm Brittany!</h2>
@@ -213,17 +243,17 @@
           </div>
         </div>
         <ol class="steps">
-          <li class="step">
+          <li class="step reveal" style="transition-delay: 0ms">
             <span class="step__num">1</span>
             <h3>Say hello</h3>
             <p>Call or text Brittany</p>
           </li>
-          <li class="step">
+          <li class="step reveal" style="transition-delay: 120ms">
             <span class="step__num">2</span>
             <h3>Get your free quote</h3>
             <p>A clear price and a time that fits</p>
           </li>
-          <li class="step">
+          <li class="step reveal" style="transition-delay: 240ms">
             <span class="step__num">3</span>
             <h3>Come home to sparkle</h3>
             <p>Enjoy the bright side</p>
@@ -239,6 +269,31 @@
     <a href="tel:+18177247257">(817) 724-7257</a>
   </footer>
 
-  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Scroll reveal: fade each .reveal element up once as it enters the screen
+    (function () {
+      var items = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        items.forEach(function (el) { el.classList.add('is-in'); });
+        return;
+      }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          var el = e.target;
+          el.classList.add('is-in');
+          io.unobserve(el);
+          // Once it has faded in, drop the reveal styles so hover effects stay snappy
+          setTimeout(function () {
+            el.classList.remove('reveal', 'is-in');
+            el.style.transitionDelay = '';
+          }, 1000);
+        });
+      }, { threshold: 0.2 });
+      items.forEach(function (el) { io.observe(el); });
+    })();
+  </script>
 </body>
 </html>
